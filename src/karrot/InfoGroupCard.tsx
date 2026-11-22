@@ -1,7 +1,7 @@
 import { Badge, Icon } from '../seed';
 import type { InfoGroup } from './model';
 
-const subtle = 'var(--seed-color-fg-neutral-subtle)';
+const subtle = 'var(--seed-color-fg-neutral-muted)';
 
 /**
  * One 거래 정보 group ("크기 및 분해" / "가져가는 조건").
@@ -22,7 +22,7 @@ export function InfoGroupCard({ group: g, variant }: { group: InfoGroup; variant
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
         <span style={{ fontSize: 16, fontWeight: 600 }}>{g.title}</span>
       </div>
-      {g.allEmpty && <span style={{ fontSize: 14, color: 'var(--seed-color-fg-placeholder)' }}>아직 입력되지 않았어요</span>}
+      {g.allEmpty && <span style={{ fontSize: 14, color: 'var(--seed-color-fg-neutral-muted)' }}>아직 입력되지 않았어요</span>}
       {g.dims && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 8, marginBottom: 4 }}>
           {g.dims.map((c) => (

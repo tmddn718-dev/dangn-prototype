@@ -16,7 +16,8 @@ export function HomeScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
       <AppBar title="역삼동" titleAlign="left" right={[{ icon: 'search', label: '검색', onClick: a.openSearch }, { icon: 'notification', label: '알림' }]} />
       <div style={{ position: 'absolute', top: 56, left: 0, right: 0, bottom: 64, overflowY: 'auto' }}>
         {items.map((it) => (
-          <div
+          <button
+            type="button"
             key={it.title}
             onClick={() => a.openItem(it)}
             className="pressable"
@@ -24,7 +25,7 @@ export function HomeScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
           >
             <img
               src={it.img}
-              alt={it.title}
+              alt=""
               style={{ width: 108, height: 108, borderRadius: 8, objectFit: 'cover', background: 'var(--seed-color-bg-neutral-weak)', flexShrink: 0 }}
             />
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
@@ -36,7 +37,7 @@ export function HomeScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
                 <span style={{ fontSize: 16, lineHeight: '22px', fontWeight: 600 }}>{it.price}</span>
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
       <div style={{ position: 'absolute', right: 16, bottom: 80 }}>

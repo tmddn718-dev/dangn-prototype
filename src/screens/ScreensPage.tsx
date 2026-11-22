@@ -43,8 +43,25 @@ export function ScreensPage() {
           </Chip>
         </div>
       </header>
-      {FLOWS.map((fl) => (
-        <section key={fl.title} className="screens-flow">
+      <nav className="screens-jump" aria-label="흐름 바로가기">
+        {FLOWS.map((fl, i) => (
+          <a
+            key={fl.title}
+            href={`#flow-${i + 1}`}
+            onClick={(e) => {
+              // Scroll without touching the hash, which `#full` uses for the view toggle.
+              e.preventDefault();
+              const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+              document.getElementById(`flow-${i + 1}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+            }}
+          >
+            {fl.title}
+            <span>{fl.frames.length}</span>
+          </a>
+        ))}
+      </nav>
+      {FLOWS.map((fl, i) => (
+        <section key={fl.title} id={`flow-${i + 1}`} className="screens-flow">
           <div className="screens-flow-head">
             <h2>{fl.title}</h2>
             <span>{fl.sub}</span>

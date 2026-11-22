@@ -176,7 +176,7 @@ export function DetailScreen({ app: { state: s, actions: a } }: { app: KarrotApp
                       </div>
                     )}
                   </div>
-                  <ActionButton variant="neutralSolid" size="medium" onClick={isSeller ? a.openEdit : () => a.openAsk(missing)}>
+                  <ActionButton variant="neutralOutline" size="large" onClick={isSeller ? a.openEdit : () => a.openAsk(missing)} style={{ background: 'var(--seed-color-bg-layer-default)' }}>
                     {isSeller ? '정보 추가하기' : '판매자에게 물어보기'}
                   </ActionButton>
                 </div>
@@ -186,9 +186,16 @@ export function DetailScreen({ app: { state: s, actions: a } }: { app: KarrotApp
         </div>
       </div>
       <div className="bottom-bar" style={{ alignItems: 'center', gap: 16 }}>
-        <div onClick={a.toggleLike} style={{ display: 'flex', color: s.liked ? COLOR.brand : COLOR.sub, cursor: 'pointer' }}>
+        <button
+          type="button"
+          className="plain"
+          onClick={a.toggleLike}
+          aria-label="관심 목록에 추가"
+          aria-pressed={s.liked}
+          style={{ display: 'flex', width: 44, height: 44, alignItems: 'center', justifyContent: 'center', color: s.liked ? COLOR.brand : COLOR.sub }}
+        >
           <Icon name="heart" size={26} />
-        </div>
+        </button>
         <div style={{ width: 1, height: 36, background: 'var(--seed-color-stroke-neutral-muted)' }} />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

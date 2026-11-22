@@ -62,12 +62,19 @@ export const LABELS: Record<InfoKey | ChangeKey, string> = {
   floor: '층수', elevator: '엘리베이터', help: '운반 도움', price: '가격', dims: '크기',
 };
 
+/**
+ * Text colors. Every role that carries information reaches WCAG AA (4.5:1) on white:
+ * `sub` and `muted` both use gray-800 (#555d6d, 6.6:1); hierarchy comes from size and weight.
+ * `ph` (#b0b3ba, 2.1:1) is only for placeholder hints inside inputs, never for information.
+ * `brandText` is a darker carrot (#b93901, 5.6:1) for small orange text; `brand` stays for icons and fills.
+ */
 export const COLOR = {
   fg: 'var(--seed-color-fg-neutral)',
-  sub: 'var(--seed-color-fg-neutral-subtle)',
+  sub: 'var(--seed-color-fg-neutral-muted)',
   muted: 'var(--seed-color-fg-neutral-muted)',
   ph: 'var(--seed-color-fg-placeholder)',
   brand: 'var(--seed-color-fg-brand)',
+  brandText: 'var(--seed-color-palette-carrot-800)',
 };
 
 export const DIMS: DimKey[] = ['w', 'd', 'h'];
@@ -149,7 +156,7 @@ export function listingInfo(l: Listing, changes: Change[] = []): ListingInfo {
   const row = (key: ChangeKey, label: string, state: FieldState, value = ''): InfoRow => ({
     label,
     value: state === 'empty' ? '아직 입력되지 않았어요' : state === 'unknown' ? '판매자도 확인하지 못했어요' : value,
-    color: state === 'filled' ? COLOR.fg : state === 'unknown' ? COLOR.muted : COLOR.ph,
+    color: state === 'filled' ? COLOR.fg : COLOR.muted,
     weight: state === 'filled' ? 700 : 400,
     isUnknown: state === 'unknown',
     changed: !!ch[key],
@@ -177,7 +184,7 @@ export function listingInfo(l: Listing, changes: Change[] = []): ListingInfo {
     {
       title: '크기 및 분해',
       allEmpty: sizeEmpty,
-      dims: sizeEmpty ? null : DIMS.map((k) => ({ label: LABELS[k], value: l[k] ? `${l[k]}cm` : '미입력', color: l[k] ? COLOR.fg : COLOR.ph })),
+      dims: sizeEmpty ? null : DIMS.map((k) => ({ label: LABELS[k], value: l[k] ? `${l[k]}cm` : '미입력', color: l[k] ? COLOR.fg : COLOR.muted })),
       rows: sizeEmpty ? [] : sizeRows,
       hasNote: false,
     },

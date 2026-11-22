@@ -23,7 +23,8 @@
 .proto-eyebrow {
   font-size: 14px;
   font-weight: 500;
-  color: var(--seed-color-fg-brand);
+  /* carrot-800: brand orange dark enough for 14px text (5.6:1). */
+  color: var(--seed-color-palette-carrot-800);
 }
 
 .proto-head h1 {
@@ -38,7 +39,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 24px;
-  color: var(--seed-color-fg-neutral-subtle);
+  color: var(--seed-color-fg-neutral-muted);
 }
 
 .proto-body {

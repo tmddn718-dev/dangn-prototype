@@ -19,8 +19,8 @@ export function AskSheet({ app: { state: s, actions: a } }: { app: KarrotAppMode
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingBottom: 16 }}>
         {missing.map((k) => (
           <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '12px 0', borderBottom: divider }}>
-            <Checkbox label={QUESTIONS[k]} checked={s.askSel.includes(k)} onCheckedChange={() => a.toggleAsk(k)} />
-            <span style={{ fontSize: 12, color: COLOR.sub, paddingLeft: 32 }}>
+            <Checkbox size="large" label={QUESTIONS[k]} checked={s.askSel.includes(k)} onCheckedChange={() => a.toggleAsk(k)} />
+            <span className="seed-text seed-text--textStyle_t3Regular" style={{ color: COLOR.sub, paddingLeft: 32 }}>
               {info.unknowns.includes(k) ? '판매자도 모름 · ' : '미입력 · '}
               {LABELS[k]}
             </span>
@@ -42,10 +42,10 @@ export function ChangesSheet({ app: { state: s, actions: a } }: { app: KarrotApp
       <div style={{ display: 'flex', flexDirection: 'column', paddingBottom: 16 }}>
         {s.changes.map((c) => (
           <div key={c.key} style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 0', borderBottom: divider }}>
-            <span style={{ fontSize: 12, color: COLOR.sub }}>{c.label}</span>
+            <span className="seed-text seed-text--textStyle_t3Regular" style={{ color: COLOR.sub }}>{c.label}</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span style={{ fontSize: 14, color: COLOR.sub, textDecoration: 'line-through' }}>{c.prev}</span>
-              <span style={{ fontSize: 16, fontWeight: 600 }}>{c.cur}</span>
+              <span className="seed-text seed-text--textStyle_t4Regular" style={{ color: COLOR.sub, textDecoration: 'line-through' }}>{c.prev}</span>
+              <span className="seed-text seed-text--textStyle_t5Bold">{c.cur}</span>
             </div>
           </div>
         ))}
@@ -58,7 +58,7 @@ export function ChangesSheet({ app: { state: s, actions: a } }: { app: KarrotApp
 }
 
 const chipRow = { display: 'flex', flexWrap: 'wrap', gap: 8 } as const;
-const field = { display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 0' } as const;
+const field = { display: 'flex', flexDirection: 'column', gap: 12, padding: '12px 0' } as const;
 
 /** 약속 잡기 (T2): pick a day and time; the place is the seller's door since the buyer picks the furniture up. */
 export function AppointSheet({ app: { state: s, actions: a } }: { app: KarrotAppModel }) {
@@ -68,7 +68,7 @@ export function AppointSheet({ app: { state: s, actions: a } }: { app: KarrotApp
     <BottomSheet contained title="약속 잡기" description="보리네님에게 약속을 보내요. 서로 확인하면 판매글이 예약중으로 바뀌어요." onClose={a.closeSheet}>
       <div style={{ display: 'flex', flexDirection: 'column', paddingBottom: 16 }}>
         <div style={field}>
-          <span style={{ fontSize: 14, fontWeight: 600 }}>날짜</span>
+          <span className="seed-text seed-text--textStyle_t4Bold">날짜</span>
           <div style={chipRow}>
             {APPOINT_DAYS.map((d) => (
               <Chip key={d} variant="outlineStrong" size="medium" checked={day === d} onCheckedChange={() => a.pickAppoint('day', d)}>{d}</Chip>
@@ -76,7 +76,7 @@ export function AppointSheet({ app: { state: s, actions: a } }: { app: KarrotApp
           </div>
         </div>
         <div style={field}>
-          <span style={{ fontSize: 14, fontWeight: 600 }}>시간</span>
+          <span className="seed-text seed-text--textStyle_t4Bold">시간</span>
           <div style={chipRow}>
             {APPOINT_TIMES.map((t) => (
               <Chip key={t} variant="outlineStrong" size="medium" checked={time === t} onCheckedChange={() => a.pickAppoint('time', t)}>{t}</Chip>
@@ -84,9 +84,9 @@ export function AppointSheet({ app: { state: s, actions: a } }: { app: KarrotApp
           </div>
         </div>
         <div style={field}>
-          <span style={{ fontSize: 14, fontWeight: 600 }}>장소</span>
-          <span style={{ fontSize: 14, lineHeight: '20px' }}>{APPOINT_PLACE}</span>
-          {check && <span style={{ fontSize: 12, lineHeight: '18px', color: COLOR.sub }}>가져갈 때 확인 · {check}</span>}
+          <span className="seed-text seed-text--textStyle_t4Bold">장소</span>
+          <span className="seed-text seed-text--textStyle_t4Regular">{APPOINT_PLACE}</span>
+          {check && <span className="seed-text seed-text--textStyle_t3Regular" style={{ color: COLOR.sub }}>가져갈 때 확인 · {check}</span>}
         </div>
       </div>
       <div style={{ display: 'flex' }}>
@@ -113,10 +113,10 @@ export function ReviewSheet({ app: { state: s, actions: a } }: { app: KarrotAppM
         </div>
         {rate && rate !== '별로예요' && (
           <div style={field}>
-            <span style={{ fontSize: 14, fontWeight: 600 }}>어떤 점이 좋았나요?</span>
+            <span className="seed-text seed-text--textStyle_t4Bold">어떤 점이 좋았나요?</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {REVIEW_TAGS.map((t) => (
-                <Checkbox key={t} label={t} checked={tags.includes(t)} onCheckedChange={() => a.toggleTag(t)} />
+                <Checkbox key={t} size="large" label={t} checked={tags.includes(t)} onCheckedChange={() => a.toggleTag(t)} />
               ))}
             </div>
           </div>
@@ -169,10 +169,14 @@ export function SizeDialog({ app: { state: s, actions: a } }: { app: KarrotAppMo
   );
 }
 
+/** Height of each screen's fixed bottom bar, so the snackbar sits 16px above it. */
+const BOTTOM_BAR: Record<string, number> = { home: 64, chats: 64, chat: 61, detail: 77, write: 77, edit: 77, review: 77, search: 0 };
+
 export function SnackbarSlot({ app: { state: s } }: { app: KarrotAppModel }) {
   if (!s.snack) return null;
+  const bottom = `calc(${(BOTTOM_BAR[s.screen] ?? 77) + 16}px + env(safe-area-inset-bottom, 0px))`;
   return (
-    <div style={{ position: 'absolute', left: 16, right: 16, bottom: 92, display: 'flex', justifyContent: 'center', zIndex: 10 }}>
+    <div role="status" style={{ position: 'absolute', left: 16, right: 16, bottom, display: 'flex', justifyContent: 'center', zIndex: 10 }}>
       <Snackbar message={s.snack.msg} actionLabel={s.snack.actionLabel} onAction={s.snack.onAction} />
     </div>
   );

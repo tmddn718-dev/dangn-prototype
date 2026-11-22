@@ -19,14 +19,14 @@ function GroupHeader({ title, sub, filled, total, open, onToggle }: {
   title: string; sub: string; filled: number; total: number; open: boolean; onToggle: () => void;
 }) {
   return (
-    <div onClick={onToggle} className="pressable" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16 }}>
+    <button type="button" onClick={onToggle} aria-expanded={open} className="pressable" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 16 }}>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <span style={{ fontSize: 16, fontWeight: 600 }}>{title}</span>
         <span style={{ fontSize: 12, color: COLOR.sub }}>{sub}</span>
       </div>
-      <span style={{ fontSize: 12, color: filled ? COLOR.brand : COLOR.sub }}>{filled ? `${filled}/${total} 입력` : '선택'}</span>
+      <span style={{ fontSize: 12, color: filled ? COLOR.brandText : COLOR.sub }}>{filled ? `${filled}/${total} 입력` : '선택'}</span>
       <Icon name={open ? 'expand_less' : 'expand_more'} size={20} />
-    </div>
+    </button>
   );
 }
 

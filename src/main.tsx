@@ -16,7 +16,10 @@ const prototype =
   params.get('mode') === 'prototype' || location.hash === '#prototype' || (window as { KARROT_MODE?: string }).KARROT_MODE === 'prototype';
 const single = SCENARIOS.includes(sc as Scenario) ? (sc as Scenario) : null;
 
-if (single) document.body.style.background = 'var(--seed-color-bg-layer-default)';
+if (single) {
+  document.body.style.background = 'var(--seed-color-bg-layer-default)';
+  document.body.classList.add('karrot-standalone');
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>{single ? <KarrotApp scenario={single} /> : prototype ? <PrototypePage /> : <ScreensPage />}</StrictMode>,

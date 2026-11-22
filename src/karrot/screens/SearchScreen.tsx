@@ -6,10 +6,10 @@ const stroke = '1px solid var(--seed-color-stroke-neutral-muted)';
 
 function ResultRow({ it, badge, onClick }: { it: CatalogItem; badge?: 'sold' | 'reserved'; onClick: () => void }) {
   return (
-    <div onClick={onClick} className="pressable" style={{ display: 'flex', gap: 16, padding: 16, borderBottom: stroke }}>
+    <button type="button" onClick={onClick} className="pressable" style={{ display: 'flex', gap: 16, padding: 16, borderBottom: stroke }}>
       <img
         src={it.img}
-        alt={it.title}
+        alt=""
         style={{ width: 108, height: 108, borderRadius: 8, objectFit: 'cover', background: 'var(--seed-color-bg-neutral-weak)', flexShrink: 0 }}
       />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
@@ -20,11 +20,11 @@ function ResultRow({ it, badge, onClick }: { it: CatalogItem; badge?: 'sold' | '
           {badge === 'reserved' && <Badge tone="positive" variant="solid">예약중</Badge>}
           <span style={{ fontSize: 16, lineHeight: '22px', fontWeight: 600 }}>{it.price}</span>
         </div>
-        <span style={{ marginTop: 2, fontSize: 12, lineHeight: '18px', color: it.info ? COLOR.muted : COLOR.ph }}>
+        <span style={{ marginTop: 2, fontSize: 12, lineHeight: '18px', color: COLOR.muted }}>
           {it.info ? `크기 ${it.info}` : '크기 정보 없음'}
         </span>
       </div>
-    </div>
+    </button>
   );
 }
 

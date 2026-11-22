@@ -1,3 +1,4 @@
 /* SEED uses the platform system font first (-apple-system / Apple SD Gothic Neo on iOS & macOS, Roboto/Noto on Android).
-   Pretendard is listed in --seed-font-family as the cross-platform Korean fallback; loaded here from its public CDN so non-Apple previews match. */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+   Pretendard is listed in --seed-font-family as the cross-platform Korean fallback. It ships with the build (npm
+   `pretendard`, dynamic subset: only the glyph ranges a page uses are downloaded), so no CDN is needed. */
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";

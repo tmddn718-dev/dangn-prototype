@@ -26,14 +26,15 @@ export function ChatScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
       <div style={{ position: 'relative', height: 56, flexShrink: 0 }}>
         <AppBar back onBack={a.back} title="보리네" subtitle="매너온도 41.2°C" />
       </div>
-      <div
+      <button
+        type="button"
         onClick={a.chatToDetail}
         className="pressable"
         style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderBottom: '1px solid var(--seed-color-stroke-neutral-muted)', flexShrink: 0 }}
       >
         <img
           src={`${import.meta.env.BASE_URL}images/table.png`}
-          alt="상품 사진"
+          alt=""
           style={{ width: 40, height: 40, borderRadius: 6, objectFit: 'cover', background: 'var(--seed-color-bg-neutral-weak)', flexShrink: 0 }}
         />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
@@ -46,7 +47,7 @@ export function ChatScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
         </div>
         <span style={{ fontSize: 12, color: COLOR.sub }}>상품 정보</span>
         <Icon name="chevron_right" size={16} />
-      </div>
+      </button>
       {buyer && !s.sold && s.msgs.some((m) => m.from === 'them') && (
         <div style={{ display: 'flex', gap: 8, padding: '8px 16px', borderBottom: '1px solid var(--seed-color-stroke-neutral-muted)', flexShrink: 0 }}>
           {s.appoint ? (
@@ -67,7 +68,7 @@ export function ChatScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
                 borderRadius: 16, border: '1px solid var(--seed-color-stroke-neutral-muted)', background: 'var(--seed-color-bg-layer-default)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: COLOR.brand }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: COLOR.brandText }}>
                 {calendarIcon}
                 <span style={{ fontSize: 14, fontWeight: 600 }}>약속을 만들었어요</span>
               </div>
@@ -137,17 +138,19 @@ export function ChatScreen({ app: { state: s, actions: a } }: { app: KarrotAppMo
             font: 'inherit', fontSize: 14, lineHeight: '20px', color: COLOR.fg,
           }}
         />
-        <div
+        <button
+          type="button"
+          className="plain"
           onClick={a.send}
-          role="button"
+          disabled={!s.draft.trim()}
           aria-label="보내기"
           style={{
-            display: 'flex', width: 40, height: 40, alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
+            display: 'flex', width: 44, height: 44, alignItems: 'center', justifyContent: 'center',
             color: s.draft.trim() ? COLOR.brand : 'var(--seed-color-fg-disabled)',
           }}
         >
           <Icon name="send" size={26} />
-        </div>
+        </button>
       </div>
     </div>
   );

@@ -20,9 +20,47 @@
   inset: 0;
 }
 
-/* Rows and cards that are tappable as a whole. */
+/* Rows and cards that are tappable as a whole. They are <button>s, reset to look like plain rows. */
 .karrot-app .pressable {
   cursor: pointer;
+}
+
+.karrot-app button.pressable,
+.karrot-app button.plain {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.karrot-app button.plain {
+  width: auto;
+  cursor: pointer;
+}
+
+/* Keyboard focus stays visible on everything that can be tapped. */
+.karrot-app button:focus-visible,
+.karrot-app input:focus-visible,
+.karrot-app textarea:focus-visible {
+  outline: 2px solid var(--seed-color-stroke-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Bottom sheet copy wraps at word boundaries, like the rest of the app. */
+.karrot-app .seed-bottom-sheet__description {
+  word-break: keep-all;
+}
+
+/* Page banners: title on its own line, so the description never wraps mid-phrase next to it. */
+.karrot-app .seed-page-banner__title {
+  display: block;
+  margin-bottom: 2px;
 }
 
 .karrot-app .pressable:active {
@@ -31,6 +69,18 @@
 
 .karrot-app .pretty {
   text-wrap: pretty;
+}
+
+/* Standalone (`?sc=` opened on a phone or in an iframe): fill the viewport and keep clear of the notch and home bar. */
+.karrot-standalone .karrot-app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.karrot-standalone .karrot-app .screen {
+  top: env(safe-area-inset-top, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Fixed bottom action bar above scrolling content. */
